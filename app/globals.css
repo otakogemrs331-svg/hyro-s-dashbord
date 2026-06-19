@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * "Dark Luxury Forest & Gold" theme.
+ * Mirrors the storefront's src/app/globals.css @theme directive:
+ * midnight #050E0C, forest #0B1916, sage #2D4C43, gold #D4AF37,
+ * gold-light #E6C662, cream #FAF9F6, cream-muted #C8C5BD.
+ */
+
+@layer base {
+  :root {
+    /* Map shadcn semantic tokens onto the luxury palette in dark mode by default. */
+    --background: 167 65% 4%;        /* midnight */
+    --foreground: 60 25% 97%;       /* cream */
+    --card: 165 45% 7%;             /* forest */
+    --card-foreground: 60 25% 97%;
+    --popover: 165 45% 7%;
+    --popover-foreground: 60 25% 97%;
+    --primary: 46 67% 53%;          /* gold */
+    --primary-foreground: 167 65% 4%;
+    --secondary: 170 25% 23%;       /* sage */
+    --secondary-foreground: 60 25% 97%;
+    --muted: 165 45% 9%;
+    --muted-foreground: 60 5% 79%; /* cream-muted */
+    --accent: 170 25% 23%;
+    --accent-foreground: 60 25% 97%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 60 25% 97%;
+    --border: 46 67% 53%;
+    --input: 165 45% 12%;
+    --ring: 46 67% 53%;
+    --chart-1: 170 25% 23%;
+    --chart-2: 46 67% 53%;
+    --chart-3: 60 25% 97%;
+    --chart-4: 46 55% 62%;
+    --chart-5: 0 70% 45%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border/20;
+  }
+  html,
+  body {
+    background-color: #050e0c;
+    color: #faf9f6;
+    font-family: var(--font-montserrat), sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom luxury scrollbar (matches storefront) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050e0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d4c43;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Premium transition utility class */
+.transition-luxury {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 400ms;
+}
+
+/* Elegant gold gradient border underline */
+.luxury-underline {
+  position: relative;
+}
+.luxury-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 1px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  transform-origin: bottom right;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Fine-grain dark borders */
+.border-gold-subtle {
+  border-color: rgba(212, 175, 55, 0.15);
+}
+
+/* Glow effects for gold details */
+.gold-glow:hover {
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  /* Subtle gold gradient text for headings */
+  .text-gold-gradient {
+    background: linear-gradient(90deg, #d4af37, #e6c662);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
